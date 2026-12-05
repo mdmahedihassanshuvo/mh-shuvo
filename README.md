@@ -119,17 +119,17 @@ The default build goes to `backend/static/portfolio/`. Django serves frontend ro
 
 ## GitHub Pages deployment
 
-The existing Pages deployment publishes the `gh-pages` branch with the custom domain `shuvocse.pro.bd`. The Pages build uses hash routes so navigation and refresh work on static hosting. Existing clean paths have a `404.html` redirect into those routes.
+GitHub Actions builds and deploys the portfolio from `main` using `.github/workflows/pages.yml`, retaining the custom domain `shuvocse.pro.bd`. Changes to the frontend or deployment workflow trigger publication automatically; the workflow also supports manual runs. The Pages build uses hash routes so navigation and refresh work on static hosting. Existing clean paths have a `404.html` redirect into those routes.
 
 ```powershell
 # Export the latest published blog posts; drafts are excluded.
 .\backend\venv\Scripts\python.exe backend/manage.py export_blog
 cd frontend
 npm.cmd ci
-npm.cmd run deploy
+npm.cmd run build:ghpages
 ```
 
-The deployment command builds `frontend/dist/`, preserves the custom domain via `CNAME`, and publishes the static output to `gh-pages` using your Git authentication. Source changes are committed and pushed to `main` separately. The GitHub deployment pipeline then builds and publishes that branch.
+The build command prepares `frontend/dist/` for local inspection. Commit the source changes and exported blog snapshot, then push to `main` to deploy. Check the **Deploy portfolio to GitHub Pages** run in the repository's Actions tab for the result. The existing custom domain is retained in Pages settings. The optional `npm.cmd run deploy` command updates the legacy `gh-pages` branch; the automatic workflow deploys directly from `main`.
 
 GitHub Pages serves the frontend. Its Blog reads the exported snapshot and Contact offers a direct email link. Django inbox submissions, admin editing, and database-backed APIs run on the Django host; they are not served by GitHub Pages. After publishing a new blog post in Django admin, export it, commit the updated snapshot to `main`, and redeploy.
 
