@@ -1,0 +1,11 @@
+{
+  "name": "mh-shuvo-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "python dev.py",
+    "setup": "python dev.py --setup",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "python dev.py --backend-only",
+    "build": "npm --prefix frontend run build"
+  }
+}

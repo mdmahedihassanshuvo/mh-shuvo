@@ -1,169 +1,147 @@
-import React, { useState } from 'react'
-import { submitContactForm } from '../../services/api'
-
+import { useState } from "react";
+import { submitContactForm } from "../../services/api";
+import { profile } from "../../data/portfolio";
+const initial = { name: "", email: "", subject: "", message: "" };
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  })
-  const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
-  const [error, setError] = useState('')
-
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }))
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setLoading(true)
-    setError('')
-
+  const [form, setForm] = useState(initial);
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null);
+  async function submit(e) {
+    e.preventDefault();
+    setLoading(true);
+    setStatus(null);
     try {
-      await submitContactForm(formData)
-      setSuccess(true)
-      setFormData({ name: '', email: '', subject: '', message: '' })
-
-      // Clear success message after 3 seconds
-      setTimeout(() => setSuccess(false), 3000)
-    } catch (err) {
-      setError(err.message || 'Failed to send message. Please try again.')
+      const result = await submitContactForm(form);
+      setStatus({ ok: true, message: result.message });
+      setForm(initial);
+    } catch (error) {
+      setStatus({ ok: false, message: error.message });
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   }
-
   return (
-    <section className="py-5 contact-section">
-      <div className="container">
-        {/* Header */}
-        <div className="text-center mb-5">
-          <h2 className="fw-bold display-4">
-            Contact <span className="text-gradient">Me</span>
-          </h2>
-          <p className="text-white-50 fs-5">
-            Have a project in mind? Let's talk and make it real.
+    <section className="container section page">
+      <p className="eyebrow">Let's connect</p>
+      <h1>
+        Let’s talk about
+        <br />
+        <em>your next project.</em>
+      </h1>
+      <div className="contact-grid">
+        <div>
+          <p className="page-intro">
+            Have a web app, API, or mobile project in mind? Tell me what you're
+            working on.
           </p>
+          <a className="contact-email" href={`mailto:${profile.email}`}>
+            {profile.email} ↗
+          </a>
+          <p className="muted">Dhaka, Bangladesh</p>
+          <div className="actions">
+            <a
+              className="text-link"
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <a
+              className="text-link"
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
         </div>
-
-        <div className="row g-5 align-items-stretch">
-          {/* LEFT: SHORT INFO ONLY */}
-          <div className="col-lg-5">
-            <div className="contact-card h-100">
-              <h4 className="text-white fw-bold mb-3">Let's Connect</h4>
-
-              <p className="text-white-50 mb-4">
-                I'm open to freelance work, collaborations, and full-time opportunities.
-                Feel free to send a message anytime.
+        {import.meta.env.MODE === "ghpages" ? (
+          <section className="contact-form">
+            <p className="eyebrow">Email contact</p>
+            <h2>Tell me about your project.</h2>
+            <p className="muted">
+              For a project, role, or collaboration, email me with a short
+              introduction and the details you would like to discuss.
+            </p>
+            <a className="button" href={`mailto:${profile.email}`}>
+              Write an email <span aria-hidden="true">↗</span>
+            </a>
+            <p className="muted small">
+              This opens your email app. Send your message there to complete
+              your enquiry.
+            </p>
+          </section>
+        ) : (
+          <form className="contact-form" onSubmit={submit}>
+            <h2>Send a message</h2>
+            {status && (
+              <p
+                className={`form-status ${status.ok ? "success" : "error"}`}
+                role={status.ok ? "status" : "alert"}
+              >
+                {status.message}
               </p>
-
-              {/* Minimal contact highlights only */}
-              <div className="mb-3 text-white-50">
-                <strong className="text-white">Response Time:</strong> Within 24 hours
-              </div>
-
-              <div className="mb-3 text-white-50">
-                <strong className="text-white">Work Status:</strong> Available for freelance
-              </div>
-
-              <div className="mb-3 text-white-50">
-                <strong className="text-white">Preferred Projects:</strong> Web Apps, APIs, SaaS
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT: FORM ONLY (MAIN FOCUS) */}
-          <div className="col-lg-7">
-            <div className="contact-card">
-              <h4 className="text-white fw-bold mb-4">Send a Message</h4>
-
-              {success && (
-                <div className="alert alert-success" role="alert">
-                  Message sent successfully! I'll get back to you soon.
-                </div>
-              )}
-
-              {error && (
-                <div className="alert alert-danger" role="alert">
-                  {error}
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit}>
-                <div className="row g-3">
-                  <div className="col-md-6">
+            )}
+            <fieldset disabled={loading}>
+              <div className="form-row">
+                {[
+                  ["name", "Your name", "text", 100],
+                  ["email", "Email address", "email", 254],
+                ].map(([name, label, type, max]) => (
+                  <label key={name}>
+                    {label}
                     <input
-                      type="text"
-                      name="name"
-                      className="form-control contact-input"
-                      placeholder="Your Name"
-                      value={formData.name}
-                      onChange={handleChange}
+                      autoComplete={name}
+                      name={name}
+                      type={type}
+                      maxLength={max}
                       required
-                      disabled={loading}
+                      value={form[name]}
+                      onChange={(e) =>
+                        setForm({ ...form, [name]: e.target.value })
+                      }
                     />
-                  </div>
-
-                  <div className="col-md-6">
-                    <input
-                      type="email"
-                      name="email"
-                      className="form-control contact-input"
-                      placeholder="Your Email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      disabled={loading}
-                    />
-                  </div>
-
-                  <div className="col-12">
-                    <input
-                      type="text"
-                      name="subject"
-                      className="form-control contact-input"
-                      placeholder="Subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                      disabled={loading}
-                    />
-                  </div>
-
-                  <div className="col-12">
-                    <textarea
-                      name="message"
-                      rows="6"
-                      className="form-control contact-input"
-                      placeholder="Your Message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      disabled={loading}
-                    ></textarea>
-                  </div>
-
-                  <div className="col-12">
-                    <button
-                      type="submit"
-                      className="btn btn-gradient px-4 py-3 fw-semibold"
-                      disabled={loading}
-                    >
-                      {loading ? 'Sending...' : 'Send Message'}
-                    </button>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
+                  </label>
+                ))}
+              </div>
+              <label>
+                Subject
+                <input
+                  name="subject"
+                  maxLength={200}
+                  required
+                  value={form.subject}
+                  onChange={(e) =>
+                    setForm({ ...form, subject: e.target.value })
+                  }
+                />
+              </label>
+              <label>
+                Message
+                <textarea
+                  name="message"
+                  rows="6"
+                  maxLength={5000}
+                  required
+                  value={form.message}
+                  onChange={(e) =>
+                    setForm({ ...form, message: e.target.value })
+                  }
+                />
+              </label>
+              <p className="muted small">
+                Your name, email, and message are stored so I can respond to
+                your enquiry.
+              </p>
+              <button type="submit" className="button">
+                {loading ? "Sending…" : "Send message ↗"}
+              </button>
+            </fieldset>
+          </form>
+        )}
       </div>
     </section>
-  )
+  );
 }

@@ -1,60 +1,127 @@
-import React from 'react'
-
+import { Link } from "react-router-dom";
+import portrait from "../../../../backend/media/images/person/my.png";
+import { projects, skills } from "../../data/portfolio";
+import { ProjectCard } from "./Projects";
 export default function Home() {
   return (
-    <section className="hero">
-      <div className="container">
-        <div className="row align-items-center">
-          {/* Left */}
-          <div className="col-lg-6">
-            <small className="text-uppercase text-secondary fw-semibold">
-              Welcome To My Portfolio
-            </small>
-
-            <h2 className="fw-bold mt-3">
-              Hi, I'm
-              MH <span className="text-gradient">SHUVO</span>
-              <br />
-              Full Stack Developer
-            </h2>
-
-            <p className="text-secondary fs-5 mt-4">
-              I'm a passionate and experienced Software Engineer with a strong background in web development. I enjoy working on challenging projects and solving complex problems.
-            </p>
-
-            <div className="mt-5">
-              <a href="/contact" className="btn btn-gradient">
-                Contact Me
-              </a>
-            </div>
+    <>
+      <section className="container hero">
+        <div>
+          <p className="eyebrow">
+            <span className="status-dot" /> Dhaka, Bangladesh · Backend, web &
+            mobile
+          </p>
+          <h1>
+            I'm MH Shuvo.
+            <br />
+            <em>Software Engineer.</em>
+          </h1>
+          <p className="hero-intro">
+            I’m a Software Engineer at Tiger Park Limited, focused on Python,
+            Django, and PostgreSQL. My work includes business applications,
+            public-sector workflows, and Flutter mobile apps.
+          </p>
+          <div className="actions">
+            <Link to="/projects" className="button">
+              Explore my work <span aria-hidden="true">↗</span>
+            </Link>
+            <Link to="/contact" className="text-link">
+              Let's talk →
+            </Link>
           </div>
-
-          {/* Right */}
-          <div className="col-lg-6 position-relative text-center mt-5 mt-lg-0">
-            <div className="circle-bg"></div>
-
-            <img
-              src="https://avatars.githubusercontent.com/u/119663839?s=400&u=bc646507c2138d3b286b1dad08d84e91fcc9ad8b&v=4"
-              className="img-fluid profile-img rounded-circle"
-              alt="profile"
-            />
-
-            <div className="social-icons d-none d-lg-block">
-              <a href="https://github.com/mdmahedihassanshuvo" target="_blank" rel="noreferrer" className="icon-box">
-                <i className="fab fa-github"></i>
-              </a>
-
-              <a href="https://www.linkedin.com/in/md-mahedi-hassan-shuvo/" target="_blank" rel="noreferrer" className="icon-box">
-                <i className="fab fa-linkedin"></i>
-              </a>
-
-              <a href="https://www.facebook.com/shuvo6795" target="_blank" rel="noreferrer" className="icon-box">
-                <i className="fab fa-facebook"></i>
-              </a>
-            </div>
+          <div className="hero-caption">
+            <span>
+              Currently at <strong>Tiger Park Limited</strong>
+            </span>
+            <span>Python / Django / Flutter</span>
           </div>
         </div>
-      </div>
-    </section>
-  )
+        <div className="portrait-panel">
+          <span className="portrait-label">MD MAHEDI HASSAN SHUVO</span>
+          <img
+            src={portrait}
+            alt="Md Mahedi Hassan Shuvo"
+            className="portrait"
+            fetchpriority="high"
+          />
+          <div className="portrait-note">
+            <span>MH Shuvo</span>
+            <small>Software Engineer</small>
+          </div>
+          <span className="portrait-cross" aria-hidden="true">
+            ↗
+          </span>
+        </div>
+      </section>
+      <section className="skills-strip">
+        <div className="container">
+          {[
+            "Python",
+            "Django",
+            "PostgreSQL",
+            "React",
+            "Flutter",
+            "REST APIs",
+          ].map((s) => (
+            <span key={s}>{s}</span>
+          ))}
+        </div>
+      </section>
+      <section className="container section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">01 / Selected work</p>
+            <h2>
+              Projects from my
+              <br />
+              professional work.
+            </h2>
+          </div>
+          <Link className="text-link" to="/projects">
+            All projects →
+          </Link>
+        </div>
+        <div className="project-grid">
+          {projects.slice(0, 3).map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </section>
+      <section className="container section expertise">
+        <div>
+          <p className="eyebrow">02 / How I contribute</p>
+          <h2>
+            Backend development.
+            <br />
+            <em>Web & mobile experience.</em>
+          </h2>
+          <p className="muted">
+            I work with APIs, databases, web interfaces, and Flutter
+            applications. My experience spans project management, reporting,
+            billing, and field operations.
+          </p>
+          <Link className="text-link" to="/about">
+            More about me →
+          </Link>
+        </div>
+        <div className="skill-groups">
+          {Object.entries(skills)
+            .slice(0, 4)
+            .map(([area, items]) => (
+              <div key={area}>
+                <h3>{area}</h3>
+                <p>{items.join(" — ")}</p>
+              </div>
+            ))}
+        </div>
+      </section>
+      <section className="container cta">
+        <p className="eyebrow">Projects & collaboration</p>
+        <h2>Let’s discuss your project.</h2>
+        <Link to="/contact" className="button">
+          Get in touch →
+        </Link>
+      </section>
+    </>
+  );
 }

@@ -1,20 +1,11 @@
-﻿import React from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
+import App from "./App";
 import "./styles/globals.css";
-import { RouterProvider } from "react-router-dom";
-import router from "./Route/Route.jsx";
-import AuthProvider from "./components/Provider/AuthProvider.jsx";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-const queryClient = new QueryClient();
+import "./styles/theme.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <AuthProvider>
-      <QueryClientProvider client={queryClient}>
-        <div className="max-w-[1440px] mx-auto">
-          <RouterProvider router={router} />
-        </div>
-      </QueryClientProvider>
-    </AuthProvider>
-  </React.StrictMode>
+    <App />
+  </React.StrictMode>,
 );
