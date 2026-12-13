@@ -166,10 +166,28 @@
 }
 
 .sv-launch {
+  position: relative;
   display: block;
   margin-left: auto;
   border-radius: 999px !important;
   box-shadow: 0 8px 24px #0004;
+  animation: sv-launch-pulse 4s ease-out infinite;
+}
+
+@keyframes sv-launch-pulse {
+  0%,
+  76%,
+  100% {
+    box-shadow: 0 8px 24px #0004, 0 0 0 0 #2563eb55;
+  }
+
+  88% {
+    box-shadow: 0 8px 28px #0005, 0 0 0 9px #2563eb00;
+  }
+}
+
+.sv-launch:hover {
+  animation-play-state: paused;
 }
 
 .sv-chat :focus-visible {
@@ -188,5 +206,12 @@
     height: min(540px, calc(100dvh - 88px));
     padding: 14px;
     border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-launch {
+    animation: none;
+    transition: none;
   }
 }
