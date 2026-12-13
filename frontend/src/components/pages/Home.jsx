@@ -14,10 +14,10 @@ export default function Home() {
           <h1>
             I'm MH Shuvo.
             <br />
-            <em>Software Engineer.</em>
+            <em>Jr. Software Engineer.</em>
           </h1>
           <p className="hero-intro">
-            I’m a Software Engineer at Tiger Park Limited, focused on Python,
+            I’m a Jr. Software Engineer at Tiger Park Limited, focused on Python,
             Django, and PostgreSQL. My work includes business applications,
             public-sector workflows, and Flutter mobile apps.
           </p>
@@ -46,7 +46,7 @@ export default function Home() {
           />
           <div className="portrait-note">
             <span>MH Shuvo</span>
-            <small>Software Engineer</small>
+            <small>Jr. Software Engineer</small>
           </div>
           <span className="portrait-cross" aria-hidden="true">
             ↗

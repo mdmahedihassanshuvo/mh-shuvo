@@ -35,7 +35,7 @@ export default function LoadingScreen() {
       aria-label="Loading MH Shuvo portfolio"
     >
       <div className="loading-coordinate" aria-hidden="true">
-        MH SHUVO / SOFTWARE ENGINEER
+        MH SHUVO / JR. SOFTWARE ENGINEER
       </div>
       <div className="loading-orbit">
         <span className="orbit-ring" />

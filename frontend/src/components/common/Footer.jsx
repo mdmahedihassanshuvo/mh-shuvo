@@ -9,7 +9,7 @@ export default function Footer() {
           <Link className="brand" to="/">
             <Logo />
           </Link>
-          <p>Software Engineer at Tiger Park Limited.</p>
+          <p>Jr. Software Engineer at Tiger Park Limited.</p>
           <p className="muted">
             Backend systems, web applications & Flutter apps.
           </p>

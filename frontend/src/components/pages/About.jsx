@@ -5,12 +5,12 @@ export default function About() {
     <section className="container section page">
       <p className="eyebrow">About MH Shuvo</p>
       <h1>
-        Software Engineer.
+        Jr. Software Engineer.
         <br />
         <em>Learning through practice.</em>
       </h1>
       <p className="page-intro">
-        I’m {profile.name}, a Software Engineer at Tiger Park Limited. My
+        I’m {profile.name}, a Jr. Software Engineer at Tiger Park Limited. My
         primary focus is backend development with Python, Django, and
         PostgreSQL, alongside web and Flutter applications. I’m also pursuing a
         B.Sc. in Computer Science and Engineering at Bangladesh University of
@@ -22,7 +22,7 @@ export default function About() {
           <div className="timeline">
             <article>
               <p className="eyebrow">February 2025 — Present</p>
-              <h3>Software Engineer</h3>
+              <h3>Jr. Software Engineer</h3>
               <a
                 href="https://tiger-park.com/en/"
                 target="_blank"
@@ -43,7 +43,7 @@ export default function About() {
               <p>
                 Gained hands-on experience contributing to software development
                 within a professional engineering team before moving into a
-                permanent Software Engineer role.
+                permanent Jr. Software Engineer role.
               </p>
             </article>
           </div>

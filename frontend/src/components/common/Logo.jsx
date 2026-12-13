@@ -23,7 +23,7 @@ export default function Logo() {
     <span className="logo-lockup">
       <Monogram className="logo-symbol" />
       <span className="logo-type">
-        MH SHUVO<span className="logo-caption">SOFTWARE ENGINEER</span>
+        MH SHUVO<span className="logo-caption">JR. SOFTWARE ENGINEER</span>
       </span>
     </span>
   );

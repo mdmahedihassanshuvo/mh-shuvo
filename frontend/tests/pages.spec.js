@@ -20,7 +20,7 @@ test("static Pages build supports navigation, blog, email contact, and themes wi
     page.getByRole("status", { name: "Loading MH Shuvo portfolio" }),
   ).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Software Engineer.",
+    "Jr. Software Engineer.",
   );
   if (isMobile)
     await page.getByRole("button", { name: "Menu", exact: true }).click();

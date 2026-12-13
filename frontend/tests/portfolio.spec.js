@@ -8,7 +8,7 @@ test("pages, assets, filters, blog, mobile menu, and resume link", async ({
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Software Engineer.",
+    "Jr. Software Engineer.",
   );
   const portrait = page.getByRole("img", { name: "Md Mahedi Hassan Shuvo" });
   await expect(portrait).toBeVisible();
@@ -47,7 +47,7 @@ test("pages, assets, filters, blog, mobile menu, and resume link", async ({
   await page.goto("/about", { waitUntil: "domcontentloaded" });
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(
-    page.getByRole("heading", { name: "Software Engineer", exact: true }),
+    page.getByRole("heading", { name: "Jr. Software Engineer", exact: true }),
   ).toBeVisible();
   await expect(page.getByText("February 2025", { exact: false })).toBeVisible();
   const cv = page.getByRole("main").getByRole("link", { name: /Download CV/ });
