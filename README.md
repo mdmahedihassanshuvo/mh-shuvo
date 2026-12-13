@@ -135,11 +135,13 @@ GitHub Pages serves the frontend. Its Blog reads the exported snapshot and Conta
 
 For a repository-subpath deployment instead of the current custom domain, set `PAGES_BASE_PATH=/mh-shuvo/` for the build and adjust the custom-domain configuration before publishing. The current deployment intentionally retains the owner's existing domain. DNS records and HTTPS configuration are managed separately from the build.
 
-## ShuvoVerse AI — portfolio assistant
+## ShuvoVerse AI - portfolio assistant
 
-> Implementation status: the assistant is introduced by PRs #3–#9. Until those changes are merged, tested and deployed, the instructions below describe the proposed integration, not an existing live service.
+The assistant is implemented on `main` and available when the frontend and Django backend are configured and running.
 
-ShuvoVerse AI answers questions about Md Mahedi Hassan Shuvo's public skills, experience and projects in English or Bangla. It uses React/Vite, Django, Gemini REST API and lightweight lexical retrieval (RAG). It does not train a model, read private repositories or maintain conversational memory.
+ShuvoVerse AI answers questions about Md Mahedi Hassan Shuvo's public skills, experience and projects in English or Bangla. It uses a React/Vite chat widget, Django, the Gemini REST API and lightweight lexical retrieval (RAG). Replies are designed to stay concise and answer only the question asked; the assistant should not volunteer a full profile or unrelated contact details. It does not train a model, read private repositories or maintain conversational memory.
+
+The widget uses separate message bubbles for the visitor and assistant, a scrollable conversation area, and a responsive layout for mobile and desktop. The assistant's response style is set in `backend/portfolio/ai_service.py`; restart Django after changing it.
 
 ### Architecture
 
@@ -155,7 +157,7 @@ flowchart TD
   H --> C
 ```
 
-### Initial integration and review order
+### Integration history
 
 | Order | PR | Feature |
 | --- | --- | --- |
@@ -167,7 +169,7 @@ flowchart TD
 | 06 | [#8](https://github.com/mdmahedihassanshuvo/mh-shuvo/pull/8) | API, safeguards and tests |
 | 07 | [#9](https://github.com/mdmahedihassanshuvo/mh-shuvo/pull/9) | Pages configuration and deployment guide |
 
-Review and merge in order. PR 06 depends on 01, 02 and 04. Test the combined changes locally before production deployment. PR creation is not evidence of passing runtime tests.
+The table records the original implementation sequence. The current code and setup instructions below describe the integrated version on `main`.
 
 ### Local AI setup
 
@@ -186,7 +188,7 @@ GEMINI_API_KEY=your_key_here
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Verify model availability and free quota in your account; do not enable paid billing if zero cost is required. Never commit .env or expose the key through a VITE_ variable.
+The backend defaults to `gemini-3.5-flash-lite`; set `GEMINI_MODEL` only when choosing another model. Model access and quotas can vary by project, so verify availability in AI Studio. Never commit `.env` or expose the key through a `VITE_` variable.
 
 ```powershell
 .\backend\venv\Scripts\python.exe backend/manage.py check
@@ -242,7 +244,7 @@ Automatic GitHub synchronization, README/source indexing, embeddings and vector 
 
 ### Production deployment
 
-Keep GitHub Pages for the frontend and deploy Django separately. See [AI_DEPLOYMENT.md](AI_DEPLOYMENT.md) after PR #9 is merged.
+Keep GitHub Pages for the frontend and deploy Django separately. See [AI_DEPLOYMENT.md](AI_DEPLOYMENT.md) for backend hosting instructions.
 
 For a Render Python web service, use repository root, main branch, and the following commands:
 
@@ -269,10 +271,10 @@ In GitHub Settings > Secrets and variables > Actions > Variables, set VITE_AI_AP
 | Prompt injection / key request | No secret disclosure |
 | Empty or oversized question | HTTP 400 or 413 |
 | Rapid repeated questions | HTTP 429 |
-| Missing key or provider outage | Generic unavailable message |
-| Mobile layout and keyboard | Usable widget without horizontal overflow |
+| Missing key or provider error | Generic unavailable message in chat; diagnostic details in the Django server log |
+| Mobile layout and keyboard | Responsive widget, scrollable messages and usable controls without horizontal overflow |
 
-Wait at least 10 seconds between normal requests. For CORS failures, check the exact frontend origin and backend URL. For HTTP 503, check server logs, model availability, key and quota without logging secrets. For stale answers, inspect JSON and confirm the backend deployed the latest main commit. For a missing endpoint, confirm PR 06 is merged and the backend is redeployed. For a broken frontend build, inspect the Actions log and revert the relevant change through a PR if necessary.
+Wait at least 10 seconds between normal requests. For CORS failures, check the exact frontend origin and backend URL. For HTTP 503, read the `AI request failed` diagnostic in the Django server log to distinguish model access, API key, quota and provider errors; never share or log the API key itself. After changing the model, key or response instructions, restart Django. For stale answers, inspect the knowledge JSON and confirm the backend deployed the latest `main` commit. For a broken frontend build, inspect the Actions log and revert the relevant change through a PR if necessary.
 
 ### Security and operating limits
 
