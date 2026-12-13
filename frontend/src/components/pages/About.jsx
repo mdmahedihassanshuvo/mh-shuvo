@@ -38,7 +38,7 @@ export default function About() {
             </article>
             <article>
               <p className="eyebrow">September 10, 2024 — January 2025</p>
-              <h3>Software Engineering Intern</h3>
+              <h3>Jr. Software Engineering Intern</h3>
               <p>Tiger Park Limited</p>
               <p>
                 Gained hands-on experience contributing to software development
