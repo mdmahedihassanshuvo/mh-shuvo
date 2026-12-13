@@ -244,20 +244,42 @@ Automatic GitHub synchronization, README/source indexing, embeddings and vector 
 
 ### Production deployment
 
-Keep GitHub Pages for the frontend and deploy Django separately. See [AI_DEPLOYMENT.md](AI_DEPLOYMENT.md) for backend hosting instructions.
+Keep GitHub Pages for the frontend and deploy Django separately. Render hosts the API; GitHub Pages continues to host the frontend.
 
-For a Render Python web service, use repository root, main branch, and the following commands:
+#### Deploy the Django backend on Render
+
+1. In the Render dashboard, select **New + > Web Service**, connect `mdmahedihassanshuvo/mh-shuvo`, and select the `main` branch.
+2. Choose **Python** for Language. The repository root contains the frontend `package.json`, so Render may initially suggest Node. Leave **Root Directory** blank so the commands below run from the repository root.
+3. Select a region and instance plan. The Free plan is suitable for trying the AI endpoint; free services can sleep when idle.
+4. Set these commands:
 
 ```bash
-# Build
+# Build Command
 pip install -r backend/requirements.txt && pip install gunicorn
-# Start
+# Start Command
 gunicorn --chdir backend mh_shuvo.wsgi:application --workers 1 --threads 4 --bind 0.0.0.0:$PORT
 ```
 
-Set GEMINI_API_KEY, GEMINI_MODEL, DJANGO_SECRET_KEY, DJANGO_DEBUG=False, DJANGO_ALLOWED_HOSTS (backend hostname only), and AI_ALLOWED_ORIGINS=https://shuvocse.pro.bd in the hosting dashboard. Free hosting and API quotas are subject to provider availability. The AI service is stateless; do not rely on ephemeral SQLite for production contact or blog data.
+5. Add these Environment Variables in Render. Keep both secret values private:
 
-In GitHub Settings > Secrets and variables > Actions > Variables, set VITE_AI_API_URL to the full HTTPS backend URL ending in /api/ai/chat/. This URL is public, not a secret. Run the existing Deploy portfolio to GitHub Pages workflow manually after changing the variable.
+| Name | Value |
+| --- | --- |
+| `GEMINI_API_KEY` | Your Gemini API key |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
+| `DJANGO_SECRET_KEY` | Generate a private random value; for example, run `python -c "import secrets; print(secrets.token_urlsafe(50))"` locally |
+| `DJANGO_DEBUG` | `False` |
+| `AI_ALLOWED_ORIGINS` | `https://shuvocse.pro.bd` |
+| `DJANGO_ALLOWED_HOSTS` | Leave blank for the first deploy; set it after Render assigns the service hostname |
+
+6. Create the Web Service and wait for the first deploy. Copy the service URL shown by Render, for example `https://mh-shuvo.onrender.com`.
+7. In the service's **Environment** settings, set `DJANGO_ALLOWED_HOSTS` to only the hostname, without `https://` or a path (for example, `mh-shuvo.onrender.com`). Save the change and wait for the service to redeploy.
+8. Confirm the backend responds at `https://YOUR-HOST/api/ai/chat/`. A browser GET may show `POST required`; that means the service is reachable.
+
+The Gemini API key must also be configured on Render; the local root `.env` file is not uploaded. Free hosting and API quotas can change. This service is for the stateless AI endpoint; do not rely on Render's ephemeral filesystem for contact/blog data.
+
+#### Connect GitHub Pages to the backend
+
+In GitHub, open **Settings > Secrets and variables > Actions > Variables**, create a repository variable named `VITE_AI_API_URL`, and set its value to the full HTTPS backend endpoint, including the trailing slash (for example, `https://mh-shuvo.onrender.com/api/ai/chat/`). This URL is public, not a secret. Run **Actions > Deploy portfolio to GitHub Pages > Run workflow** to rebuild the frontend with the URL. Then open the live site and send a test question. If the browser reports a CORS error, confirm `AI_ALLOWED_ORIGINS` on Render exactly matches the site's origin, including `https://` and without a trailing slash.
 
 ### Release acceptance and troubleshooting
 
