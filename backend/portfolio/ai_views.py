@@ -48,6 +48,8 @@ def chat(request):
             return respond({"message":"Try again shortly."},429)
     try:
         return respond({"answer":answer(q, retrieve(q))})
-    except Exception:
-        logging.getLogger(__name__).warning("AI request failed")
+    except Exception as exc:
+        logging.getLogger(__name__).warning(
+            "AI request failed (%s): %s", type(exc).__name__, exc
+        )
         return respond({"message":"Assistant temporarily unavailable."},503)

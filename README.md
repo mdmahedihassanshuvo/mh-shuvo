@@ -183,7 +183,7 @@ Create a Gemini key at https://aistudio.google.com/apikey. Add these settings to
 
 ```dotenv
 GEMINI_API_KEY=your_key_here
-GEMINI_MODEL=gemini-2.5-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 Verify model availability and free quota in your account; do not enable paid billing if zero cost is required. Never commit .env or expose the key through a VITE_ variable.

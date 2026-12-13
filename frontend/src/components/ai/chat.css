@@ -1,1 +1,192 @@
-.sv-chat{position:fixed;right:16px;bottom:16px;z-index:1000;font:inherit;color:#eaf2ff}.sv-chat section{width:min(360px,calc(100vw - 32px));background:#111c30;border:1px solid #536681;border-radius:16px;padding:14px;box-shadow:0 12px 40px #0005;margin-bottom:10px}.sv-chat header,.sv-chat form{display:flex;align-items:center;gap:8px;justify-content:space-between}.sv-chat button{background:#2563eb;color:white;border:0;border-radius:10px;padding:10px;cursor:pointer}.sv-chat button:disabled{opacity:.5;cursor:default}.sv-chat input{min-width:0;flex:1;padding:10px;border-radius:8px;background:#fff;color:#111}.sv-messages{height:min(280px,40vh);overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}.sv-chat small{display:block;margin:8px 0;color:#cbd5e1}.sv-launch{float:right}.sv-chat :focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+.sv-chat {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  color: #eaf2ff;
+  font: inherit;
+}
+
+.sv-chat * {
+  box-sizing: border-box;
+}
+
+.sv-chat section {
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 32px));
+  height: min(540px, calc(100dvh - 100px));
+  min-height: 280px;
+  margin-bottom: 12px;
+  padding: 16px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #14233b, #0d1729 72%);
+  border: 1px solid #344967;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px #02081799;
+}
+
+.sv-chat header,
+.sv-chat form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sv-chat-header {
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ffffff14;
+}
+
+.sv-chat-header div {
+  display: grid;
+  gap: 3px;
+}
+
+.sv-chat-header span {
+  color: #9aacc5;
+  font-size: 12px;
+}
+
+.sv-chat button {
+  flex: 0 0 auto;
+  padding: 11px 15px;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  background: #2563eb;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.sv-chat button:hover:not(:disabled) {
+  background: #3475ff;
+  transform: translateY(-1px);
+}
+
+.sv-chat button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.sv-chat .sv-close {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  border-radius: 12px;
+}
+
+.sv-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px 2px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scrollbar-color: #526784 transparent;
+  scrollbar-width: thin;
+}
+
+.sv-message {
+  display: grid;
+  gap: 5px;
+  max-width: 90%;
+  margin: 0;
+  padding: 10px 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  border: 1px solid transparent;
+  border-radius: 14px;
+}
+
+.sv-message strong {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.sv-message--intro {
+  max-width: 100%;
+  padding: 12px;
+  color: #d2def0;
+  background: #ffffff08;
+  border-color: #ffffff12;
+}
+
+.sv-message--assistant {
+  align-self: flex-start;
+  color: #e2eaf7;
+  background: #1a2a43;
+  border-color: #ffffff12;
+  border-bottom-left-radius: 5px;
+}
+
+.sv-message--user {
+  align-self: flex-end;
+  color: #fff;
+  background: #2457bb;
+  border-bottom-right-radius: 5px;
+}
+
+.sv-chat small {
+  display: block;
+  padding: 10px 0;
+  color: #9aacc5;
+  font-size: 11px;
+  line-height: 1.45;
+  border-top: 1px solid #ffffff14;
+}
+
+.sv-chat form {
+  align-items: stretch;
+  padding-top: 2px;
+}
+
+.sv-chat input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 13px;
+  color: #142033;
+  font: inherit;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.sv-chat input:focus {
+  border-color: #60a5fa;
+  outline: 2px solid #60a5fa55;
+}
+
+.sv-launch {
+  display: block;
+  margin-left: auto;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 24px #0004;
+}
+
+.sv-chat :focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .sv-chat {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .sv-chat section {
+    width: min(400px, calc(100vw - 24px));
+    height: min(540px, calc(100dvh - 88px));
+    padding: 14px;
+    border-radius: 18px;
+  }
+}

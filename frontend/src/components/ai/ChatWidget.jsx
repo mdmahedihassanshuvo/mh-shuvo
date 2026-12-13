@@ -52,22 +52,40 @@ export default function ChatWidget() {
     <aside className="sv-chat">
       {open && (
         <section aria-label="ShuvoVerse AI">
-          <header>
-            <strong>ShuvoVerse AI</strong>
-            <button onClick={() => setOpen(false)} aria-label="Close assistant">
-              Ã—
+          <header className="sv-chat-header">
+            <div>
+              <strong>ShuvoVerse AI</strong>
+              <span>Portfolio assistant</span>
+            </div>
+            <button
+              className="sv-close"
+              onClick={() => setOpen(false)}
+              aria-label="Close assistant"
+            >
+              ×
             </button>
           </header>
 
-          <div className="sv-messages" role="log">
-            <p>Explore my journey. Just ask about my skills, projects or experience.</p>
+          <div className="sv-messages" role="log" aria-live="polite">
+            <p className="sv-message sv-message--intro">
+              Explore my journey. Ask about my skills, projects, or experience.
+            </p>
             {messages.map((m, i) => (
-              <p key={i}>
-                <strong>{m.role}: </strong>
-                {m.text}
+              <p
+                className={`sv-message ${
+                  m.role === "You"
+                    ? "sv-message--user"
+                    : "sv-message--assistant"
+                }`}
+                key={i}
+              >
+                <strong>{m.role}</strong>
+                <span>{m.text}</span>
               </p>
             ))}
-            {busy && <p>Thinkingâ€¦</p>}
+            {busy && (
+              <p className="sv-message sv-message--assistant">Thinking…</p>
+            )}
           </div>
 
           <small>
@@ -80,7 +98,7 @@ export default function ChatWidget() {
               value={question}
               maxLength={1000}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ask about Shuvoâ€¦"
+              placeholder="Ask about Shuvo…"
               required
             />
             <button disabled={busy || !question.trim()}>Send</button>
@@ -93,7 +111,7 @@ export default function ChatWidget() {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? "Close AI" : "âœ¦ Ask ShuvoVerse AI"}
+        {open ? "Close AI" : "✦ Ask ShuvoVerse AI"}
       </button>
     </aside>
   );
