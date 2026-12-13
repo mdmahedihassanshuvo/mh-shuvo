@@ -61,6 +61,14 @@ function ScrollRevealObserver() {
 
       elements.forEach((element) => {
         element.classList.add('scroll-reveal')
+        const siblings = [...element.parentElement.children].filter((sibling) =>
+          sibling.matches(revealSelector),
+        )
+        const siblingIndex = Math.max(0, siblings.indexOf(element))
+        element.style.setProperty(
+          '--reveal-delay',
+          `${Math.min(siblingIndex, 3) * 85}ms`,
+        )
         if (!observed.has(element)) {
           observed.add(element)
           observer.observe(element)
@@ -80,7 +88,10 @@ function ScrollRevealObserver() {
       mutations.disconnect()
       observer.disconnect()
       main.querySelectorAll('.scroll-reveal').forEach((element) =>
-        element.classList.remove('scroll-reveal', 'is-revealed'),
+        {
+          element.classList.remove('scroll-reveal', 'is-revealed')
+          element.style.removeProperty('--reveal-delay')
+        },
       )
       page.classList.remove('has-scroll-reveal')
     }
