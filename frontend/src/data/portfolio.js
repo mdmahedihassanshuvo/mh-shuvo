@@ -12,6 +12,7 @@ export const skills = {
   Frontend: ["React", "JavaScript", "HTML", "CSS", "Bootstrap", "Tailwind CSS"],
   Databases: ["PostgreSQL", "MySQL", "SQLite"],
   Mobile: ["Flutter", "Dart", "Android Studio"],
+  "AI learning": ["Gemini API", "Prompt design", "Lexical retrieval (RAG)"],
   Tools: ["Git", "GitHub", "Linux", "Postman", "Docker"],
 };
 export const projectStories = {

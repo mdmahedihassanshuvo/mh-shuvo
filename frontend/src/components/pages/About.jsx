@@ -69,6 +69,20 @@ export default function About() {
       </div>
       <div className="section-heading">
         <div>
+          <p className="eyebrow">Current learning</p>
+          <h2>Exploring applied AI by building.</h2>
+        </div>
+      </div>
+      <p className="page-intro">
+        I’m learning to add generative AI to web apps through ShuvoVerse AI,
+        this portfolio’s assistant. I’ve practiced connecting Gemini through a
+        Django API, retrieving relevant public facts with lightweight RAG,
+        shaping concise multilingual responses, and deploying the service with
+        secure environment variables. Next, I’m exploring semantic search,
+        answer evaluation, and conversation context.
+      </p>
+      <div className="section-heading">
+        <div>
           <p className="eyebrow">My toolkit</p>
           <h2>Technologies I work with.</h2>
         </div>

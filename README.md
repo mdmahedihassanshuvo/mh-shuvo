@@ -151,6 +151,8 @@ The assistant is implemented on `main` and available when the frontend and Djang
 
 ShuvoVerse AI answers questions about Md Mahedi Hassan Shuvo's public skills, experience and projects in English or Bangla. It uses a React/Vite chat widget, Django, the Gemini REST API and lightweight lexical retrieval (RAG). Replies are designed to stay concise and answer only the question asked; the assistant should not volunteer a full profile or unrelated contact details. It does not train a model, read private repositories or maintain conversational memory.
 
+I am currently learning applied AI by building this assistant: integrating Gemini with Django, retrieving relevant public facts with lexical RAG, designing grounded multilingual prompts, and handling API keys, CORS, rate limits and deployment. My next learning goals are semantic search, answer evaluation and conversation context.
+
 The widget uses separate message bubbles for the visitor and assistant, a scrollable conversation area, and a responsive layout for mobile and desktop. The assistant's response style is set in `backend/portfolio/ai_service.py`; restart Django after changing it.
 
 ### Architecture
