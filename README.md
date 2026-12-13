@@ -134,3 +134,148 @@ The build command prepares `frontend/dist/` for local inspection. Commit the sou
 GitHub Pages serves the frontend. Its Blog reads the exported snapshot and Contact offers a direct email link. Django inbox submissions, admin editing, and database-backed APIs run on the Django host; they are not served by GitHub Pages. After publishing a new blog post in Django admin, export it, commit the updated snapshot to `main`, and redeploy.
 
 For a repository-subpath deployment instead of the current custom domain, set `PAGES_BASE_PATH=/mh-shuvo/` for the build and adjust the custom-domain configuration before publishing. The current deployment intentionally retains the owner's existing domain. DNS records and HTTPS configuration are managed separately from the build.
+
+## ShuvoVerse AI — portfolio assistant
+
+> Implementation status: the assistant is introduced by PRs #3–#9. Until those changes are merged, tested and deployed, the instructions below describe the proposed integration, not an existing live service.
+
+ShuvoVerse AI answers questions about Md Mahedi Hassan Shuvo's public skills, experience and projects in English or Bangla. It uses React/Vite, Django, Gemini REST API and lightweight lexical retrieval (RAG). It does not train a model, read private repositories or maintain conversational memory.
+
+### Architecture
+
+```mermaid
+flowchart TD
+  A[Visitor / GitHub Pages] --> B[React chat widget]
+  B --> C[Django POST /api/ai/chat/]
+  C --> D[Validation and rate limiting]
+  D --> E[Lexical retrieval]
+  F[Public portfolio knowledge JSON] --> E
+  G[Public GitHub metadata JSON] --> E
+  E --> H[Gemini API]
+  H --> C
+```
+
+### Initial integration and review order
+
+| Order | PR | Feature |
+| --- | --- | --- |
+| 01 | [#3](https://github.com/mdmahedihassanshuvo/mh-shuvo/pull/3) | Public knowledge base |
+| 02 | [#4](https://github.com/mdmahedihassanshuvo/mh-shuvo/pull/4) | Gemini client |
+| 03 | [#5](https://github.com/mdmahedihassanshuvo/mh-shuvo/pull/5) | Chat widget |
+| 04 | [#6](https://github.com/mdmahedihassanshuvo/mh-shuvo/pull/6) | Lexical retrieval |
+| 05 | [#7](https://github.com/mdmahedihassanshuvo/mh-shuvo/pull/7) | GitHub metadata sync |
+| 06 | [#8](https://github.com/mdmahedihassanshuvo/mh-shuvo/pull/8) | API, safeguards and tests |
+| 07 | [#9](https://github.com/mdmahedihassanshuvo/mh-shuvo/pull/9) | Pages configuration and deployment guide |
+
+Review and merge in order. PR 06 depends on 01, 02 and 04. Test the combined changes locally before production deployment. PR creation is not evidence of passing runtime tests.
+
+### Local AI setup
+
+After integration, run from the repository root:
+
+```powershell
+git switch main
+git pull --ff-only origin main
+python dev.py --setup
+```
+
+Create a Gemini key at https://aistudio.google.com/apikey. Add these settings to the existing root .env without overwriting other settings:
+
+```dotenv
+GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-2.5-flash-lite
+```
+
+Verify model availability and free quota in your account; do not enable paid billing if zero cost is required. Never commit .env or expose the key through a VITE_ variable.
+
+```powershell
+.\backend\venv\Scripts\python.exe backend/manage.py check
+.\backend\venv\Scripts\python.exe backend/manage.py test portfolio
+npm.cmd --prefix frontend run build
+python dev.py
+```
+
+Open http://127.0.0.1:5173 and test the assistant. On Linux/macOS replace the Windows Python executable with backend/venv/bin/python and npm.cmd with npm.
+
+### Knowledge maintenance — owner checklist
+
+| When | Action | Files |
+| --- | --- | --- |
+| New skill, job, CV or project contribution | Update public portfolio facts and matching AI snapshot | frontend/src/data/portfolio.js; backend/portfolio/ai_knowledge.json |
+| New public GitHub repository or changed description/topics | Run metadata sync, review output and commit | backend/portfolio/ai_github.json |
+| Changed Dockerfile, workflow or technical architecture | Add a verified public technical summary to the knowledge snapshot | backend/portfolio/ai_knowledge.json |
+| Published blog post | Export blog snapshot; add a public summary to AI knowledge if relevant | blog export; AI knowledge JSON |
+| Model retirement or quota change | Review provider settings and run live smoke tests | GEMINI_MODEL on backend |
+| Weekly or after major changes | Check answers, source links, errors and quota | deployed assistant |
+
+#### Example: new CI-CD-With-Docker repository
+
+1. Ensure https://github.com/mdmahedihassanshuvo/CI-CD-With-Docker is public and has a meaningful description, topics and README.
+2. Create a maintenance branch from updated main.
+3. Run the metadata synchronization command:
+
+```powershell
+git switch main
+git pull --ff-only origin main
+git switch -c chore/refresh-ai-knowledge
+.\backend\venv\Scripts\python.exe backend/manage.py sync_ai_github
+```
+
+4. Inspect backend/portfolio/ai_github.json. Confirm the repository name, description, language, topics and URL are present. The command does not fetch README text, Dockerfiles, workflows or source code.
+5. For technical questions, inspect the public repository yourself and add a concise, accurate document to the existing JSON array in backend/portfolio/ai_knowledge.json. Each entry has title, text and source fields. For example, the title can be CI-CD-With-Docker; the text must describe only verified implementation details; the source should link to the public repository or relevant file.
+6. Remove obsolete facts and avoid duplicate or contradictory entries. Keep technical summaries concise: the current retriever selects a limited number of documents and uses a broad fallback for multilingual questions.
+7. Validate, review, commit and open a PR:
+
+```powershell
+python -m json.tool backend/portfolio/ai_knowledge.json > $null
+python -m json.tool backend/portfolio/ai_github.json > $null
+git diff
+git status
+git add backend/portfolio/ai_knowledge.json backend/portfolio/ai_github.json
+git commit -m "chore: refresh public AI knowledge"
+git push -u origin chore/refresh-ai-knowledge
+```
+
+8. After review and merge, redeploy the Django backend. A knowledge-only change does not require a Pages rebuild. Confirm the new answers on the live website.
+
+Automatic GitHub synchronization, README/source indexing, embeddings and vector search are future enhancements, not implemented by PRs #3–#9. Until then, repeat this maintenance process whenever public facts change.
+
+### Production deployment
+
+Keep GitHub Pages for the frontend and deploy Django separately. See [AI_DEPLOYMENT.md](AI_DEPLOYMENT.md) after PR #9 is merged.
+
+For a Render Python web service, use repository root, main branch, and the following commands:
+
+```bash
+# Build
+pip install -r backend/requirements.txt && pip install gunicorn
+# Start
+gunicorn --chdir backend mh_shuvo.wsgi:application --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+```
+
+Set GEMINI_API_KEY, GEMINI_MODEL, DJANGO_SECRET_KEY, DJANGO_DEBUG=False, DJANGO_ALLOWED_HOSTS (backend hostname only), and AI_ALLOWED_ORIGINS=https://shuvocse.pro.bd in the hosting dashboard. Free hosting and API quotas are subject to provider availability. The AI service is stateless; do not rely on ephemeral SQLite for production contact or blog data.
+
+In GitHub Settings > Secrets and variables > Actions > Variables, set VITE_AI_API_URL to the full HTTPS backend URL ending in /api/ai/chat/. This URL is public, not a secret. Run the existing Deploy portfolio to GitHub Pages workflow manually after changing the variable.
+
+### Release acceptance and troubleshooting
+
+| Check | Expected |
+| --- | --- |
+| Skills and experience questions | Grounded in public portfolio facts |
+| New repository question | Reflects the latest reviewed metadata after backend redeploy |
+| Technical project question | Answers only documented details; admits missing information |
+| Bangla question | Bangla answer where supported |
+| Unknown salary or private data | No invented or private facts |
+| Prompt injection / key request | No secret disclosure |
+| Empty or oversized question | HTTP 400 or 413 |
+| Rapid repeated questions | HTTP 429 |
+| Missing key or provider outage | Generic unavailable message |
+| Mobile layout and keyboard | Usable widget without horizontal overflow |
+
+Wait at least 10 seconds between normal requests. For CORS failures, check the exact frontend origin and backend URL. For HTTP 503, check server logs, model availability, key and quota without logging secrets. For stale answers, inspect JSON and confirm the backend deployed the latest main commit. For a missing endpoint, confirm PR 06 is merged and the backend is redeployed. For a broken frontend build, inspect the Actions log and revert the relevant change through a PR if necessary.
+
+### Security and operating limits
+
+Index only public, approved information. Never index .env files, access tokens, private employer source code, personal records or customer data. Treat repository content as untrusted input. Do not put sensitive information into questions sent to Gemini. CORS is not authentication; current cache-based throttling is process-local and not a hard daily quota. Before scaling beyond one worker, use shared rate limiting and trusted proxy configuration. Review provider quotas and disable paid billing if required. AI answers can be inaccurate; the public portfolio and linked repositories remain the authoritative sources.
+
+For future improvements, prioritize automated tests and CI, scheduled public metadata refresh with review, safe README indexing, source citations, multilingual retrieval and then semantic embeddings if needed.
