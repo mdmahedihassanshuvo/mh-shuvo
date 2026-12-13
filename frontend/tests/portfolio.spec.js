@@ -53,7 +53,7 @@ test("pages, assets, filters, blog, mobile menu, and resume link", async ({
   const cv = page.getByRole("main").getByRole("link", { name: /Download CV/ });
   await expect(cv).toHaveAttribute(
     "href",
-    "https://drive.google.com/file/d/1X_5ky-g3PKvgu-u7N7U34J_AlTCHfeHy/view?usp=sharing",
+    "https://drive.google.com/file/d/1H3VmdQ4NAJXdrKwduPKn1CuN6_enuBtA/view?usp=sharing",
   );
   await expect(cv).toHaveAttribute("target", "_blank");
   await page.goto("/blog", { waitUntil: "domcontentloaded" });
