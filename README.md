@@ -2,6 +2,16 @@
 
 React/Vite frontend and Django backend, with a responsive portfolio, experience and skills, filterable projects, a publishable blog, linked resume, and a working contact inbox.
 
+## Technology stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, Vite, JavaScript, CSS |
+| Backend and API | Python, Django |
+| Database | SQLite |
+| AI assistant | Gemini API (`gemini-3.5-flash-lite`), Python lexical retrieval (RAG) |
+| Hosting | GitHub Pages (frontend), Render (backend) |
+
 ## Run on Windows
 
 Requires Python 3.10+ and Node.js 22.12+ (or 24+). This machine has a verified portable Node installation under `.tools/`, which the launcher detects automatically. On another machine, install Node.js and reopen the terminal.
