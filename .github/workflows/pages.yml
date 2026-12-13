@@ -40,6 +40,8 @@ jobs:
         working-directory: frontend
         run: npm ci
       - name: Build portfolio
+        env:
+          VITE_AI_API_URL: ${{ vars.VITE_AI_API_URL }}
         working-directory: frontend
         run: npm run build:ghpages
       - uses: actions/upload-pages-artifact@v4
