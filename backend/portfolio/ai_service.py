@@ -7,7 +7,7 @@ from pathlib import Path
 def answer(question, documents=None):
     if not isinstance(question, str) or not question.strip() or len(question) > 1000:
         raise ValueError("Question must contain 1–1000 characters.")
-    key = os.environ.get("GEMINI_API_KEY")
+    key = os.environ.get("AIzaSyDz6WK2hf2P1R1NHOvPcnJEtTcagoNcUaE")
     if not key:
         raise RuntimeError("AI is not configured.")
     model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
