@@ -456,6 +456,13 @@ const projectList = [
   },
   {
     "id": "bashahishab-web",
+    "video": {
+      "src": "bashahishab-web-demo.mp4",
+      "poster": "bashahishab-web-demo-poster.jpg",
+      "title": "BashaHishab Manager & Resident walkthrough",
+      "duration": "4:23",
+      "caption": "Recorded before the v1.0.0 release in a local environment using fictional household data."
+    },
     "title": "BashaHishab — Web",
     "category": "Personal",
     "number": "07",

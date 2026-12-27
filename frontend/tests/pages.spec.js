@@ -44,6 +44,12 @@ test("static Pages build supports navigation, blog, email contact, and themes wi
   await expect(page.locator(".project-card")).toHaveCount(2);
   await page.locator(".project-bashahishab-web").getByRole("link", { name: "Explore the project" }).click();
   await expect(page.getByRole("link", { name: /Open live web application/ })).toHaveAttribute("href", "https://bashahishab.asf.run/");
+  const demoVideo = page.locator(".case-demo-video");
+  await expect(demoVideo).toBeVisible();
+  await expect(demoVideo).toHaveAttribute("controls", "");
+  await expect(demoVideo.locator("source")).toHaveAttribute("src", /bashahishab-web-demo\.mp4$/);
+  await expect(demoVideo).toHaveAttribute("poster", /bashahishab-web-demo-poster\.jpg$/);
+  await expect.poll(() => demoVideo.evaluate((video) => video.duration), { timeout: 15000 }).toBeCloseTo(263, 0);
   await page.getByRole("navigation", { name: "Project navigation" }).getByRole("link", { name: /Next project/ }).click();
   await expect(page.getByRole("link", { name: /Download Android APK/ })).toHaveAttribute("href", "https://github.com/mdmahedihassanshuvo/BashaHishab-Mobile/releases/download/android-preview/BashaHishab.apk");
   await page.goto("/#/blog", { waitUntil: "domcontentloaded" });

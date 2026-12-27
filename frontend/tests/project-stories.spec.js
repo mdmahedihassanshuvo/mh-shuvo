@@ -62,9 +62,12 @@ test("project stories explain the work and support direct navigation", async ({
   await page.goto("/projects/bashahishab-web", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1 })).toContainText("BashaHishab — Web");
   await expect(page.getByRole("link", { name: "Open live web application", exact: false })).toHaveAttribute("href", "https://bashahishab.asf.run/");
+  await expect(page.locator(".case-demo-video")).toBeVisible();
+  await expect(page.locator(".case-demo-video source")).toHaveAttribute("src", /bashahishab-web-demo\.mp4$/);
   await page.getByRole("navigation", { name: "Project navigation" }).getByRole("link", { name: /Next project/ }).click();
   await expect(page).toHaveURL(/\/projects\/bashahishab-mobile$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("BashaHishab — Android");
+  await expect(page.locator(".case-demo-video")).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Download Android APK/ })).toHaveAttribute("href", "https://github.com/mdmahedihassanshuvo/BashaHishab-Mobile/releases/download/android-preview/BashaHishab.apk");
   await expect(page.getByText(/Android device testing and production signing are not yet verified/)).toBeVisible();
   await page.goto("/projects/does-not-exist", {

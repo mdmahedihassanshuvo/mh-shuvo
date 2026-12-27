@@ -1281,3 +1281,35 @@ body {
   color: #286268;
   --art-surface: #f0fafb;
 }
+
+/* Optional project demonstration; other case illustrations stay unchanged. */
+.case-demo {
+  margin: 0;
+  padding: clamp(12px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.case-demo-video {
+  display: block;
+  width: 100%;
+  max-width: 1120px;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  border-radius: 6px;
+  background: #0b2520;
+  object-fit: contain;
+}
+.case-demo-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 24px;
+  max-width: 1120px;
+  margin: 16px auto 0;
+}
+.case-demo-caption strong { font-size: 0.95rem; }
+.case-demo-caption p { color: var(--muted); font-size: 0.78rem; margin: 5px 0 0; }
+.case-demo-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 0.75rem; }
+.case-demo-meta span { color: var(--muted); }

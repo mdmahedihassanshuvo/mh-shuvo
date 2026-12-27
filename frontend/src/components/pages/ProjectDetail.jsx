@@ -48,13 +48,47 @@ export default function ProjectDetail() {
           </div>
         </div>
       </div>
-      <div className="case-visual project-visual">
-        <ProjectArtwork mobile={project.category === "Mobile"} />
-        <div className="case-visual-caption">
-          <span>{project.title} / Work areas</span>
-          <small>Concept illustration</small>
+      {project.video ? (
+        <figure className="case-demo" aria-label="Project walkthrough video">
+          <video
+            className="case-demo-video"
+            controls
+            playsInline
+            preload="metadata"
+            poster={import.meta.env.BASE_URL + project.video.poster}
+            aria-label={project.video.title}
+          >
+            <source
+              src={import.meta.env.BASE_URL + project.video.src}
+              type="video/mp4"
+            />
+            Your browser does not support embedded video.{" "}
+            <a href={import.meta.env.BASE_URL + project.video.src}>
+              Open the demo MP4
+            </a>
+          </video>
+          <figcaption className="case-demo-caption">
+            <div>
+              <strong>{project.video.title}</strong>
+              <p>{project.video.caption}</p>
+            </div>
+            <div className="case-demo-meta">
+              <span>{project.video.duration} · Full HD</span>
+              <a className="text-link" href={import.meta.env.BASE_URL + project.video.src} target="_blank" rel="noreferrer">
+                Open video ↗
+              </a>
+            </div>
+          </figcaption>
+        </figure>
+      ) : (
+        <div className="case-visual project-visual">
+          <ProjectArtwork mobile={project.category === "Mobile"} />
+          <div className="case-visual-caption">
+            <span>{project.title} / Work areas</span>
+            <small>Concept illustration</small>
+          </div>
         </div>
-      </div>
+      )}
       <div className="case-workflow" aria-label="Project work areas">
         {story.workflow.map((step, i) => (
           <div key={step}>
