@@ -274,6 +274,120 @@ export const projectStories = {
       },
     ],
   },
+  "bashahishab-web": {
+    "description": "A deployed household accounting platform that brings rent, utility bills, grocery purchases, shared meals, resident contributions, and monthly settlements into one transparent ledger.",
+    "role": "Personal project · Full-stack development with AI assistance",
+    "audience": "Household managers, shared-apartment residents, and administrators.",
+    "challenge": "Shared households often rely on separate notebooks, spreadsheets, and chat messages to calculate who paid, how much was spent, and what each resident owes. BashaHishab brings those workflows together while keeping each household’s financial records and each resident’s personal statement appropriately scoped.",
+    "workflow": [
+      "Configure a house & residents",
+      "Record deposits, expenses & meals",
+      "Calculate & review monthly balances"
+    ],
+    "contributions": [
+      {
+        "title": "Role-based household management",
+        "description": "The web application separates administrator, manager, and resident experiences. Managers organize rooms, capacity, resident onboarding, and household rules; residents use personal accounts with a mandatory first-login password change. JWT authentication and house-scoped Django REST API permissions protect access."
+      },
+      {
+        "title": "Financial ledger & accurate monthly settlement",
+        "description": "Categorized deposits and expenses, itemized grocery purchases, and bulk daily meal entry feed the monthly accounting engine. The system calculates meal rates, prorates shared rent and utility costs, and allocates exact decimal amounts to resident balances. Monthly filtering keeps selected-period deposits consistent with statements."
+      },
+      {
+        "title": "End-to-end web delivery & reporting",
+        "description": "React dashboards surface financial trends and activity; managers and residents can review printable monthly statements and meal sheets. The Django backend and React frontend are deployed on Vercel with a dedicated Neon PostgreSQL database. The v1.0.0 release records the initial versioned web source."
+      }
+    ],
+    "value": "The project replaces disconnected household records with a centralized, auditable workflow. Residents can understand their own contributions and cost shares, while managers can review household-level totals and prepare monthly settlements without spreadsheet reconciliation.",
+    "scope": "Personal household-management project, separate from professional employment. The live web app requires a user account; the GitHub source and release are private. The Android companion is a separate Flutter project.",
+    "evidence": [
+      {
+        "label": "Open live web application",
+        "href": "https://bashahishab.asf.run/"
+      },
+      {
+        "label": "Web v1.0.0 release (private GitHub access)",
+        "href": "https://github.com/mdmahedihassanshuvo/BashaHishab/releases/tag/v1.0.0"
+      },
+      {
+        "label": "Web repository (private)",
+        "href": "https://github.com/mdmahedihassanshuvo/BashaHishab"
+      },
+      {
+        "label": "Companion Android project",
+        "href": "https://shuvocse.pro.bd/#/projects/bashahishab-mobile"
+      }
+    ],
+    "supporting": [
+      {
+        "title": "Account security & reliability",
+        "description": "Phone/password sign-in, token renewal, CSRF protection, role permissions and email OTP recovery when configured; calculations are handled by the server. Records represent accounting entries, not actual payment transfers."
+      },
+      {
+        "title": "Deployment and validation",
+        "description": "Separate frontend and Django backend deployments, environment-managed configuration, PostgreSQL migrations, and local API and browser walkthroughs with fictional household data."
+      }
+    ]
+  },
+  "bashahishab-mobile": {
+    "description": "A native Flutter companion for BashaHishab, designed to bring the same household accounting workflows to Android with role-specific screens and direct integration with the existing Django REST API.",
+    "role": "Project owner & product direction · AI-assisted Flutter implementation",
+    "audience": "Household managers, residents, and administrators who need access from a phone.",
+    "challenge": "The web platform provides the central accounting service, but day-to-day contributions, grocery expenses, and meals often need to be checked or recorded on mobile. The Flutter companion uses the existing backend and server-side permission rules so mobile users do not need a separate household database.",
+    "workflow": [
+      "Sign in securely",
+      "Use role-specific tools",
+      "Review and print statements"
+    ],
+    "contributions": [
+      {
+        "title": "Native Flutter application with role-based navigation",
+        "description": "The app was created with AI assistance under my project requirements using Flutter and Dart, not a website wrapped in a WebView. It provides dedicated administrator, manager, and resident workspaces, with responsive navigation and light/dark themes."
+      },
+      {
+        "title": "API integration & account security",
+        "description": "A dedicated API layer connects directly to the existing HTTPS Django REST endpoint. The implementation handles CSRF, JWT access/refresh, secure refresh-token storage, mandatory first-login password change, and logout. Server-side permissions and accounting calculations remain authoritative."
+      },
+      {
+        "title": "Household accounting & Android delivery",
+        "description": "Managers can manage household records, track deposits and itemized expenses, and record daily meal counts; residents can view their personal balances and statements. Printable reports use native PDF tooling. The initial Android APK was built and released as a private testing preview via GitHub."
+      }
+    ],
+    "value": "The mobile companion extends the same household ledger to a native application without duplicating the backend. It provides convenient role-appropriate access to everyday accounting and personal statements.",
+    "scope": "Personal companion app created with AI assistance and maintained in a separate private Flutter repository. Flutter analysis, automated tests, Android APK build, and isolated API integration checks were completed. Android device testing and production signing are not yet verified; this is an installable testing preview rather than a Play Store release.",
+    "evidence": [
+      {
+        "label": "Download Android APK (private GitHub access)",
+        "href": "https://github.com/mdmahedihassanshuvo/BashaHishab-Mobile/releases/download/android-preview/BashaHishab.apk"
+      },
+      {
+        "label": "Android preview release (private)",
+        "href": "https://github.com/mdmahedihassanshuvo/BashaHishab-Mobile/releases/tag/android-preview"
+      },
+      {
+        "label": "Flutter source repository (private)",
+        "href": "https://github.com/mdmahedihassanshuvo/BashaHishab-Mobile"
+      },
+      {
+        "label": "Live web companion",
+        "href": "https://bashahishab.asf.run/"
+      },
+      {
+        "label": "Web project case study",
+        "href": "https://shuvocse.pro.bd/#/projects/bashahishab-web"
+      }
+    ],
+    "supporting": [
+      {
+        "title": "Maintainable feature structure",
+        "description": "Core API utilities, account models, services, reusable widgets, and feature-specific screens are separated for easier maintenance."
+      },
+      {
+        "title": "Shared backend and validation",
+        "description": "The app reuses the web project's existing endpoints. Integration checks exercised login, role-scoped access, resident creation, meal and expense records, statements, token refresh, and logout against an isolated Django database."
+      }
+    ]
+  },
 };
 const projectList = [
   {
@@ -339,6 +453,46 @@ const projectList = [
     link: "https://github.com/mdmahedihassanshuvo/meal-calculation",
     linkLabel: "View repository",
     note: "Personal project with public commit and pull request history.",
+  },
+  {
+    "id": "bashahishab-web",
+    "title": "BashaHishab — Web",
+    "category": "Personal",
+    "number": "07",
+    "subtitle": "Household expense & meal management",
+    "stack": [
+      "Python",
+      "Django REST Framework",
+      "React",
+      "PostgreSQL",
+      "Vercel",
+      "Neon"
+    ],
+    "action": {
+      "href": "https://bashahishab.asf.run/",
+      "label": "Open live web app"
+    },
+    "note": "Personal full-stack project. Published web release v1.0.0; source repository is private."
+  },
+  {
+    "id": "bashahishab-mobile",
+    "title": "BashaHishab — Android",
+    "category": "Mobile",
+    "number": "08",
+    "subtitle": "Native Flutter companion app",
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Django REST API",
+      "JWT",
+      "Secure Storage",
+      "GitHub Actions"
+    ],
+    "action": {
+      "href": "https://github.com/mdmahedihassanshuvo/BashaHishab-Mobile/releases/download/android-preview/BashaHishab.apk",
+      "label": "Download APK (GitHub access required)"
+    },
+    "note": "Personal mobile project; AI-assisted implementation. Android testing preview; private GitHub access required."
   },
 ];
 export const projects = projectList.map((project) => ({

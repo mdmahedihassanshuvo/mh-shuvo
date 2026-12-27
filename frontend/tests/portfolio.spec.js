@@ -30,17 +30,19 @@ test("pages, assets, filters, blog, mobile menu, and resume link", async ({
     .getByRole("navigation")
     .getByRole("link", { name: "Portfolio", exact: true })
     .click();
-  await expect(page.locator(".project-card")).toHaveCount(6);
+  await expect(page.locator(".project-card")).toHaveCount(8);
   if (isMobile)
     await expect(
       page.getByRole("button", { name: "Menu", exact: true }),
     ).toHaveAttribute("aria-expanded", "false");
   await page.getByRole("button", { name: "Mobile", exact: true }).click();
-  await expect(page.locator(".project-card")).toHaveCount(2);
+  await expect(page.locator(".project-card")).toHaveCount(3);
   await expect(
     page.getByRole("heading", { name: "Skyhawk", exact: true }),
   ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "BashaHishab — Android", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Personal", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "BashaHishab — Web", exact: true })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "RentHub", exact: true }),
   ).toBeVisible();

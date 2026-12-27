@@ -38,6 +38,14 @@ test("static Pages build supports navigation, blog, email contact, and themes wi
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Tiger One",
   );
+  await page.goto("/#/projects", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".project-card")).toHaveCount(8);
+  await page.getByRole("searchbox", { name: "Search projects" }).fill("BashaHishab");
+  await expect(page.locator(".project-card")).toHaveCount(2);
+  await page.locator(".project-bashahishab-web").getByRole("link", { name: "Explore the project" }).click();
+  await expect(page.getByRole("link", { name: /Open live web application/ })).toHaveAttribute("href", "https://bashahishab.asf.run/");
+  await page.getByRole("navigation", { name: "Project navigation" }).getByRole("link", { name: /Next project/ }).click();
+  await expect(page.getByRole("link", { name: /Download Android APK/ })).toHaveAttribute("href", "https://github.com/mdmahedihassanshuvo/BashaHishab-Mobile/releases/download/android-preview/BashaHishab.apk");
   await page.goto("/#/blog", { waitUntil: "domcontentloaded" });
   await expect(
     page.getByRole("heading", { name: "No articles published yet." }),

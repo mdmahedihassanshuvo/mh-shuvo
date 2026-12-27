@@ -1259,3 +1259,25 @@ body {
     animation: none !important;
   }
 }
+
+/* BashaHishab companion project artwork */
+.project-bashahishab-web .project-visual {
+  background: #153a2b;
+  color: #9ce2be;
+  --art-surface: #102b21;
+}
+.project-bashahishab-mobile .project-visual {
+  background: #17383b;
+  color: #9ddfe3;
+  --art-surface: #112a2c;
+}
+[data-theme="light"] .project-bashahishab-web .project-visual {
+  background: #dcefe5;
+  color: #286744;
+  --art-surface: #f2faf5;
+}
+[data-theme="light"] .project-bashahishab-mobile .project-visual {
+  background: #dceef0;
+  color: #286268;
+  --art-surface: #f0fafb;
+}

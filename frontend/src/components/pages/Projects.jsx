@@ -40,6 +40,11 @@ export function ProjectCard({ project }) {
         >
           Explore the project <span aria-hidden="true">↗</span>
         </Link>
+        {project.action && (
+          <a className="text-link project-study-link" href={project.action.href} target="_blank" rel="noreferrer">
+            {project.action.label} <span aria-hidden="true">↗</span>
+          </a>
+        )}
         {!project.link && (
           <span className="private-project">
             <svg
@@ -90,8 +95,7 @@ export default function Projects() {
         </div>
         <p className="page-intro">
           Backend systems, reporting tools, and mobile applications I’ve
-          contributed to at Tiger Park Limited, alongside my personal Django
-          projects.
+          contributed to at Tiger Park Limited, alongside my personal web and Flutter projects.
         </p>
       </div>
       <div className="portfolio-tools">

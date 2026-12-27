@@ -19,7 +19,7 @@ test("theme persists, portfolio search works, and no demo posts appear", async (
   await page
     .getByRole("searchbox", { name: "Search projects" })
     .fill("Flutter");
-  await expect(page.locator(".project-card")).toHaveCount(2);
+  await expect(page.locator(".project-card")).toHaveCount(3);
   await page
     .getByRole("searchbox", { name: "Search projects" })
     .fill("nothing-matches-this");
@@ -29,7 +29,7 @@ test("theme persists, portfolio search works, and no demo posts appear", async (
   await page
     .getByRole("button", { name: "Show all projects", exact: true })
     .click();
-  await expect(page.locator(".project-card")).toHaveCount(6);
+  await expect(page.locator(".project-card")).toHaveCount(8);
   await expect(
     page.getByRole("region", { name: "Tiger One key contributions" }),
   ).toBeVisible();
